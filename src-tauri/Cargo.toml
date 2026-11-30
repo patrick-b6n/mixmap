@@ -32,7 +32,7 @@ image = { version = "0.25.10", default-features = false, features = [
 ] }
 lofty = "0.25.5"
 log = "0.4"
-mdns-sd = "0.21.7"
+mdns-sd = "0.22.0"
 memchr = "2.8.3"
 notify-debouncer-mini = "0.7.0"
 pbkdf2 = "0.13"
