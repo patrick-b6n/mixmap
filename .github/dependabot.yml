@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /ui
+    directory: /
     schedule:
       interval: cron
       cronjob: "0 6 * * 0,3" # Sunday and Wednesday 06:00
@@ -13,7 +13,7 @@ updates:
         update-types: [minor, patch]
 
   - package-ecosystem: cargo
-    directory: /
+    directory: /src-tauri
     schedule:
       interval: cron
       cronjob: "0 6 * * 0,3" # Sunday and Wednesday 06:00
