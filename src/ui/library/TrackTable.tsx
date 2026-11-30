@@ -206,7 +206,7 @@ export function TrackTable({
       body.scrollTop = Math.max(0, top - (body.clientHeight - HEADER_HEIGHT) / 2);
     }
     // Only when the selection changes, not on every re-sort.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies
   }, [selectedId]);
 
   const onGridKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
