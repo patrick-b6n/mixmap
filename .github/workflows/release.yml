@@ -3,6 +3,7 @@ name: Release
 # Every push to main checks, builds the portable mixmap.exe and publishes it as a
 # GitHub Release tagged `v<CalVer>`, with `mixmap.exe.sha256`. The app reads
 # `releases/latest` and updates itself from it (docs/release.md).
+# A push with `[skip release]` in any of its commit messages publishes nothing.
 on:
   push:
     branches: [main]
@@ -21,8 +22,11 @@ concurrency:
 jobs:
   release:
     name: Build & Release (windows-latest)
-    # workflow_dispatch works on any branch; releases only from main.
-    if: github.ref == 'refs/heads/main'
+    # workflow_dispatch works on any branch; releases only from main. `[skip release]`
+    # in any commit message of the push skips it (`commits` is empty on dispatch).
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      !contains(join(github.event.commits.*.message, ' '), '[skip release]')
     runs-on: windows-latest
     timeout-minutes: 60
     permissions:

@@ -39,6 +39,11 @@ only):
 5. Check the head of `main` again, then `gh release create v<version> --title "mixmap
    <version>" --latest --generate-notes` with both files.
 
+**`[skip release]`** in any commit message of a push skips the release job for that
+push (CI-only, docs or tooling changes). Squash merges keep it if it is in the squashed
+commit's message or body; with merge commits it is enough in one of the merged
+commits. Commits that were not released go out with the next release.
+
 Only one run per ref at a time: a new push cancels the running one (its commits are
 part of the newer release; a cancelled run never created a tag). The workflow token is
 read-only except for the release job, and checkout does not keep credentials.
