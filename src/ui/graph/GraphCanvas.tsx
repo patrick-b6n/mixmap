@@ -1,13 +1,5 @@
 import "@xyflow/react/dist/style.css";
-import {
-  applyNodeChanges,
-  Background,
-  Controls,
-  MarkerType,
-  MiniMap,
-  type NodeChange,
-  ReactFlow,
-} from "@xyflow/react";
+import { Background, Controls, MarkerType, MiniMap, NodeChangeset, ReactFlow } from "@xyflow/react";
 import { type DragEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactFlowInstance } from "@xyflow/react";
 import type { GraphNodeRow } from "@/business/model";
@@ -247,7 +239,7 @@ export function GraphCanvas({
   return (
     <div className="h-full" onDragOver={onDragOver} onDrop={onDrop}>
       <ReactFlow<TrackFlowNode, LinkFlowEdge>
-        colorMode="dark"
+        forceColorMode="dark"
         edgeTypes={edgeTypes}
         edges={edges}
         // Fit once when the canvas mounts.
@@ -324,9 +316,9 @@ export function GraphCanvas({
           flow.current = instance;
         }}
         // Selection comes from the selected track, not from React Flow.
-        onNodesChange={(changes: NodeChange<TrackFlowNode>[]) => {
-          const rest = changes.filter((c) => c.type !== "select");
-          if (rest.length > 0) setNodes((ns) => applyNodeChanges(rest, ns));
+        onNodesChange={(changes: NodeChangeset<TrackFlowNode>) => {
+          const rest = new NodeChangeset(changes.toArray().filter((c) => c.type !== "select"));
+          if (!rest.isEmpty()) setNodes((ns) => rest.applyTo(ns));
         }}
         proOptions={{ hideAttribution: true }}
       >
