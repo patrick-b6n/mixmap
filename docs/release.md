@@ -49,7 +49,11 @@ part of the newer release; a cancelled run never created a tag). The workflow to
 read-only except for the release job, and checkout does not keep credentials.
 
 Pull requests are checked by `.github/workflows/ci.yml` (same checks plus a build); its
-exe is kept for 7 days as a workflow artifact for trying it out.
+exe is kept for 7 days as a workflow artifact for trying it out. CI uses cheaper build
+settings than the release (no LTO, no optimization in clippy and test builds), so this
+exe is not identical to a released one. On `main`, CI only runs to fill the Cargo cache
+for pull requests: when the Rust dependencies or the workflow change, and twice a week
+because GitHub deletes caches that were not used for 7 days.
 
 ## Auto-update
 

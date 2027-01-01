@@ -76,8 +76,7 @@ jobs:
         with:
           components: clippy, rustfmt
 
-      # Saves main's cache (ci.yml doesn't run on main). Same key as ci.yml, so PR
-      # runs restore it.
+      # Own cache: ci.yml builds with cheaper settings and uses a different one.
       - name: Cargo cache
         if: steps.head.outputs.current == 'true'
         uses: Swatinem/rust-cache@v2
