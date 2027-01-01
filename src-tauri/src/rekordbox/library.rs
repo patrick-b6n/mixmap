@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use rusqlite::{Connection, DatabaseName};
+use rusqlite::{Connection, MAIN_DB};
 use serde::Serialize;
 
 use super::cues::{Cue, read_cues};
@@ -86,8 +86,7 @@ pub fn open_image(img: &[u8]) -> Result<Connection, Error> {
         std::ptr::copy_nonoverlapping(img.as_ptr(), ptr.as_ptr(), img.len());
         OwnedData::from_raw_nonnull(ptr, img.len())
     };
-    conn.deserialize(DatabaseName::Main, data, true)
-        .map_err(sql_err)?;
+    conn.deserialize(MAIN_DB, data, true).map_err(sql_err)?;
     Ok(conn)
 }
 
