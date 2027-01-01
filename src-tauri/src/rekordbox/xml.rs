@@ -33,10 +33,9 @@ pub(crate) fn parse(xml: &str) -> Result<Library, Error> {
     // TrackID by Location, for playlists exported with KeyType="1".
     let mut id_by_location: HashMap<String, String> = HashMap::new();
     let mut seq = 0i64;
-    let err = |e: &dyn std::fmt::Display| Error::Invalid(format!("rekordbox XML: {e}"));
 
     loop {
-        let ev = reader.read_event().map_err(|e| err(&e))?;
+        let ev = reader.read_event().map_err(|e| xml_err(&e))?;
         let (start, empty) = match &ev {
             Event::Start(s) => (Some(s), false),
             Event::Empty(s) => (Some(s), true),
@@ -133,13 +132,25 @@ pub(crate) fn parse(xml: &str) -> Result<Library, Error> {
 fn attrs(s: &BytesStart) -> Result<HashMap<String, String>, Error> {
     let mut out = HashMap::new();
     for a in s.attributes() {
-        let a = a.map_err(|e| Error::Invalid(format!("rekordbox XML: {e}")))?;
+        let a = a.map_err(|e| xml_err(&e))?;
         let value = a
             .normalized_value(quick_xml::XmlVersion::Explicit1_0)
-            .map_err(|e| Error::Invalid(format!("rekordbox XML: {e}")))?;
+            .map_err(|e| xml_err(&e))?;
         out.insert(a.key.into_inner().to_string(), value.into_owned());
     }
     Ok(out)
+}
+
+/// quick-xml errors only print their category ("ill-formed XML"); what is actually
+/// wrong is in the `source()` chain.
+fn xml_err(e: &dyn std::error::Error) -> Error {
+    let mut msg = format!("rekordbox XML: {e}");
+    let mut source = e.source();
+    while let Some(s) = source {
+        msg.push_str(&format!(": {s}"));
+        source = s.source();
+    }
+    Error::Invalid(msg)
 }
 
 fn track(a: &HashMap<String, String>) -> Track {
@@ -287,5 +298,21 @@ mod tests {
     fn rejects_other_files() {
         assert!(parse("<html></html>").is_err());
         assert!(parse("not xml <<<").is_err());
+    }
+
+    #[test]
+    fn errors_say_what_is_wrong() {
+        for (xml, detail) in [
+            ("<DJ_PLAYLISTS></COLLECTION>", "`</COLLECTION>`"),
+            (
+                r#"<DJ_PLAYLISTS Version="1" Version="2"/>"#,
+                "duplicated attribute",
+            ),
+            (r#"<DJ_PLAYLISTS Version="&nope;"/>"#, "`nope`"),
+        ] {
+            let msg = parse(xml).unwrap_err().to_string();
+            assert!(msg.starts_with("rekordbox XML: "), "{msg}");
+            assert!(msg.contains(detail), "{msg}");
+        }
     }
 }
