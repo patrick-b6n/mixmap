@@ -30,7 +30,7 @@ image = { version = "0.25.10", default-features = false, features = [
   "gif",
   "bmp",
 ] }
-lofty = "0.25.5"
+lofty = "0.26.0"
 log = "0.4"
 mdns-sd = "0.23.1"
 memchr = "2.8.3"
