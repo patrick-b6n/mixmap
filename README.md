@@ -32,7 +32,7 @@ Download `mixmap.exe` from the [latest release](https://github.com/patrick-b6n/m
 
 ## Development
 
-Requirements: Windows 10/11, Node.js 26+, pnpm 12 (version pinned in `package.json`, e.g. via `corepack enable`), Rust stable (1.90+, MSVC) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
+Requirements: Windows 10/11, Node.js 26+, pnpm 12 (version pinned in `package.json`, e.g. via `corepack enable`), Rust stable (1.94+, MSVC) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
 
 ```bash
 pnpm install
