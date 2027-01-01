@@ -7,7 +7,7 @@ version = "0.0.0"
 authors = ["Patrick"]
 license = "MIT"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.94"
 publish = false
 
 [lib]
@@ -43,11 +43,11 @@ semver = "1"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 sha2 = "0.11"
-sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["sqlite", "runtime-tokio"] }
 tauri = { version = "2", features = [] }
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-log = "2"
-tauri-plugin-sql = { version = "2.6.0", features = ["sqlite"] }
+tauri-plugin-sql = { version = "2.7.0", features = ["sqlite"] }
 tauri-plugin-window-state = "2"
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["net", "rt-multi-thread", "sync", "macros"] }
